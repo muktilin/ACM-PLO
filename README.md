@@ -114,18 +114,33 @@ CUDA_VISIBLE_DEVICES=0,1 torchrun --nproc_per_node=2 train.py \
 
 ---
 
+## Checkpoints
+
+Checkpoints for `PLO-VLM` and `PLO-LLM` on MIT-States, UT-Zappos, and C-GQA are available on [Google Drive](https://drive.google.com/drive/folders/1Rvups9hv_51Mqg1qK_GdYvUkZb1xydH4). Download and place them under `./checkpoints/`:
+
+| Model | Dataset | Filename |
+| :--- | :--- | :--- |
+| `PLO-VLM` | MIT-States | `mit-states_PLO_VLM.pt` |
+| `PLO-VLM` | UT-Zappos | `ut-zappos_PLO_VLM.pt` |
+| `PLO-VLM` | C-GQA | `cgqa_PLO_VLM.pt` |
+| `PLO-LLM` | MIT-States | `mit-states_PLO_LLM.pt` |
+| `PLO-LLM` | UT-Zappos | `ut-zappos_PLO_LLM.pt` |
+| `PLO-LLM` | C-GQA | `cgqa_PLO_LLM.pt` |
+
+---
+
 ## Evaluation
 
 ### Closed-World Evaluation
 ```bash
-bash scripts/eval.sh mit-states PLO-VLM outputs/plo_vlm_mit-states/best.pt 0 closed
-bash scripts/eval.sh ut-zappos  PLO-LLM outputs/plo_llm_ut-zappos/best.pt  0 closed
+bash scripts/eval.sh mit-states PLO-VLM checkpoints/mit-states_PLO_VLM.pt 0 closed
+bash scripts/eval.sh ut-zappos  PLO-LLM checkpoints/ut-zappos_PLO_LLM.pt  0 closed
 ```
 
 ### Open-World Evaluation
 ```bash
-bash scripts/eval.sh mit-states PLO-VLM outputs/plo_vlm_mit-states/best.pt 0 open
-bash scripts/eval.sh ut-zappos  PLO-LLM outputs/plo_llm_ut-zappos/best.pt  0 open
+bash scripts/eval.sh mit-states PLO-VLM checkpoints/mit-states_PLO_VLM.pt 0 open
+bash scripts/eval.sh ut-zappos  PLO-LLM checkpoints/ut-zappos_PLO_LLM.pt  0 open
 ```
 
 ---
