@@ -1,0 +1,37 @@
+model:
+  clip_model: "ViT-L/14"
+  prompt_template: "a photo of x x"
+  res_w: 0.8
+  width_img: 1024
+  width_txt: 768
+  patch: 257
+  context_length: 8
+
+train:
+  lr: 5.0e-5
+  weight_decay: 1.0e-5
+  attr_dropout: 0.3
+  epochs: 20
+  epoch_start: 0
+  train_batch_size: 32
+  gradient_accumulation_steps: 1
+  seed: 0
+  best_model_metric: best_hm
+  save_every_n: 5
+  att_obj_w: 0.01
+  obs_w: null
+  llm_w: 1.0
+  lamda: 0.7
+  tau: 1.0
+  level: 4
+  ls_e: 0.2
+  label_smooth: false
+  use_adapter: true
+
+test:
+  eval_batch_size: 32
+  open_world: false
+  topk: 1
+  threshold: 0.4
+  threshold_trials: 50
+  bias: 0.001
